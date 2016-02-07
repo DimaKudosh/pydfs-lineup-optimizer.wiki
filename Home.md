@@ -48,7 +48,7 @@ Now you can get all players from your lineups and projection/budget for your lin
 ```
 lineups = optimizer.optimize(n=10)
 for lineup in lineups:
-    print(lineup.lineup)
+    print(lineup.lineup)  # list of players
     print(lineup.fantasy_points_projection)
     print(lineup.salary_costs)
 ```
