@@ -34,24 +34,27 @@ optimizer remove_player_from_lineup(player)
 ```
 If it's impossible to add or remove player for some reasons it's will throw LineupOptimizerException.
 
-Then you can optimize lineup using optimize method:
+Then you can create optimal lineups using optimize method:
 ```
-optimizer.optimize()
+lineups = optimizer.optimize(n=10)
 ``` 
+It's return list of 10 Lineup objects. n is unnecessary argument and by default it's equals 5.
 If you want some players from same team or from same position you can add unnecessary teams or positions arguments. This arguments are dictionaries where key name of team/position and value number of players for this team/position:
 ```
-optimizer.optimize(teams={'OKC': 4})
+lineups = optimizer.optimize(teams={'OKC': 4})
 ```
-If it's impossible to evaluate optimal lineup it will throw LineupOptimizerException.
-Now you can get all players from your lineup and projection/budget for your lineup:
+If it's impossible to evaluate optimal lineups it will throw LineupOptimizerException.
+Now you can get all players from your lineups and projection/budget for your lineup:
 ```
-optimizer.lineup
-optimizer.lineup_fantasy_points_projection
-optimizer.lineup_salary_costs
+lineups = optimizer.optimize(n=10)
+for lineup in lineups:
+    print(lineup.lineup)
+    print(lineup.fantasy_points_projection)
+    print(lineup.salary_costs)
 ```
-Or can output your lineup to console using print_lineup method:
+Lineup class implements __str__ method, so you can write this:
 ```
-optimizer.print_lineup()
+str(lineup)
 ```
 You can clear your lineup using reset_lineup method:
 ```
