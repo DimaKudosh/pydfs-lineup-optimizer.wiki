@@ -38,12 +38,11 @@ Then you can create optimal lineups using optimize method:
 ```
 lineups = optimizer.optimize(n=10)
 ``` 
-It's return list of 10 Lineup objects. n is unnecessary argument and by default it's equals 5.
-If you want some players from same team or from same position you can add unnecessary teams or positions arguments. This arguments are dictionaries where key name of team/position and value number of players for this team/position:
+It's return generator that yield 10 Lineup objects. n is unnecessary argument, If you don't specify n it will return generator with all possible lineups started from highest fppg to lowest fppg. If you want some players from same team or from same position you can add unnecessary teams or positions arguments. This arguments are dictionaries where key name of team/position and value number of players for this team/position:
 ```
 lineups = optimizer.optimize(teams={'OKC': 4})
 ```
-If it's impossible to evaluate optimal lineups it will throw LineupOptimizerException.
+If it's impossible to evaluate optimal lineups it will immediately throw StopIteration.
 Now you can get all players from your lineups and projection/budget for your lineup:
 ```
 lineups = optimizer.optimize(n=10)
