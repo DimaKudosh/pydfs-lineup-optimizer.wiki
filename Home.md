@@ -23,11 +23,19 @@ You can get all players:
 ```
 optimizer.players
 ```
+Also, You can find all players with similar name using find_players methods:
+```
+optimizer.find_players('james')
+```
+Or get only one player with closest match:
+```
+optimizer.get_player_by_name('Rodney Hood')
+```
 And remove some players from list using remove player method:
 ```
 optimizer.remove_player(player)
 ```
-Also if you want to add some player for your lineup even optimizer doesn't select it you can do it using add_player_to_lineup, and remove it using remove_player_from_lineup:
+Also if you want to add some player for your lineup even if optimizer doesn't select it you can do it using add_player_to_lineup, and remove it using remove_player_from_lineup:
 ```
 optimizer.add_player_to_lineup(player)
 optimizer remove_player_from_lineup(player)
